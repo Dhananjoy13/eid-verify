@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from eidverify!")
+"""eid-verify: remote identity verification service."""
+
+__version__ = "0.1.0"

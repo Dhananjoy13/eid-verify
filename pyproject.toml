@@ -1,7 +1,7 @@
 [project]
 name = "eidverify"
 version = "0.1.0"
-description = "Add your description here"
+description = "Remote identity verification: face match, liveness (PAD) and morph detection (MAD) behind one API"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -10,13 +10,14 @@ dependencies = [
     "numpy>=2.4.6",
     "onnxruntime>=1.32.0",
     "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
     "python-multipart>=0.0.36",
     "pyyaml>=6.0.5",
     "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
-eidverify = "eidverify:main"
+eidverify = "eidverify.api:main"
 
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]
@@ -40,3 +41,16 @@ train = [
 [tool.uv]
 link-mode = "copy"
 default-groups = ["dev", "train"]
+# insightface depends on the desktop opencv-python, which shares the cv2 module with
+# opencv-python-headless and needs X11/GL libraries. Never install it.
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

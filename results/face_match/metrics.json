@@ -1,0 +1,59 @@
+{
+  "model": "insightface-buffalo_l",
+  "lfw": {
+    "n_genuine": 3000,
+    "n_impostor": 3000,
+    "eer": 0.0030000000000000014,
+    "eer_threshold": 0.18123209476470947,
+    "genuine_score": {
+      "mean": 0.6717065572738647,
+      "p1": 0.3905883729457855
+    },
+    "impostor_score": {
+      "mean": 0.00443809712305665,
+      "max": 0.2525452971458435
+    },
+    "tenfold_fnmr_at_fmr": {
+      "0.01": {
+        "fnmr_mean": 0.002,
+        "fnmr_std": 0.0030550504633038936,
+        "fmr_mean": 0.01
+      },
+      "0.001": {
+        "fnmr_mean": 0.003333333333333333,
+        "fnmr_std": 0.0047140452079103175,
+        "fmr_mean": 0.001
+      }
+    }
+  },
+  "digiface": {
+    "n_identities": 20000,
+    "n_impostor_pairs": 199990000,
+    "operating_points": {
+      "0.01": {
+        "threshold": 0.3019,
+        "fmr_digiface": 0.009990594529726487,
+        "fnmr_lfw": 0.005,
+        "fmr_lfw": 0.0
+      },
+      "0.001": {
+        "threshold": 0.3751,
+        "fmr_digiface": 0.0009980299014950747,
+        "fnmr_lfw": 0.008333333333333333,
+        "fmr_lfw": 0.0
+      },
+      "0.0001": {
+        "threshold": 0.4381,
+        "fmr_digiface": 9.977998899944997e-05,
+        "fnmr_lfw": 0.02033333333333333,
+        "fmr_lfw": 0.0
+      },
+      "1e-05": {
+        "threshold": 0.4949,
+        "fmr_digiface": 9.955497774888744e-06,
+        "fnmr_lfw": 0.04766666666666667,
+        "fmr_lfw": 0.0
+      }
+    }
+  }
+}

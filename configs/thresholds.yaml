@@ -1,0 +1,10 @@
+# Operating points. accept if score >= threshold (morph: flag if score >= threshold).
+
+# face_match: cosine similarity, ArcFace R50 (InsightFace buffalo_l).
+# Set at FMR = 1e-4 on 2e8 DigiFace-1M impostor pairs (synthetic); LFW FNMR there is 2.0%.
+# Source: results/face_match/metrics.json, EXPERIMENTS.md run 001.
+face_match: 0.438
+
+# liveness, morph: stubs until weeks 2-4.
+liveness: 0.5
+morph: 0.5
