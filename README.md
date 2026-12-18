@@ -11,7 +11,7 @@ behind it, and an audit record.
 | Check | Question | Model | Status |
 |---|---|---|---|
 | Face match | Same person in the selfie and the ID photo? | InsightFace buffalo_l (ArcFace R50) | ✅ working, threshold measured |
-| Liveness (PAD) | Live face, or a print/screen? | EfficientNet-B0 | 🚧 stub |
+| Liveness (PAD) | Live face, or a print/screen? | EfficientNet-B0 | 🧪 trained and benchmarked cross-dataset; API still uses a stub |
 | Morph detection (MAD) | Is the ID photo blended from two faces? | EfficientNet-B0 | 🚧 stub |
 
 Stubbed checks name themselves `"stub"` in every response, so a stubbed decision can't be mistaken
@@ -51,6 +51,22 @@ Without Docker: `uv sync && uv run eidverify`.
 
 LFW is web photos; selfie-vs-ID pairs are harder, so expect a higher FNMR in practice. Full
 details, caveats and every run are in [EXPERIMENTS.md](EXPERIMENTS.md).
+
+## Liveness: cross-dataset results
+
+Trained on three of OULU-NPU, CASIA-FASD, Replay-Attack and MSU-MFSD, tested on the fourth (never seen in
+training or tuning). Threshold chosen on the training datasets only. Mean over 3 seeds, video level.
+
+| Unseen dataset | AUC | HTER | Same-dataset validation HTER |
+|---|---|---|---|
+| MSU-MFSD | 95.9% | 15.1% | 0.4% |
+| CASIA-FASD | 83.9% | 25.1% | 0.6% |
+| Replay-Attack | 88.4% | 29.8% | 0.9% |
+| OULU-NPU | 83.3% | 28.1% | 0.4% |
+
+Under 1% error on familiar data becomes 15–30% on an unseen camera and attack set. Most of the gap is the
+decision threshold, not the ranking: see [EXPERIMENTS.md](EXPERIMENTS.md) run 004. Weights trained on
+these datasets are not published.
 
 ## Privacy
 

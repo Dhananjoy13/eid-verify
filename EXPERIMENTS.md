@@ -4,6 +4,52 @@ Every run, failures included. Newest first. Numbers come from the files in `resu
 
 ---
 
+## 004 · Liveness (PAD) baseline: EfficientNet-B0, OCIM leave-one-out
+
+**Date:** 2026-12-18 · **Scripts:** `scripts/train_pad.py`, `scripts/summarize_pad.py`
+**Output:** `results/pad/ocim_summary.{md,json}` (weights and scores stay on the server)
+
+**Setup.** ImageNet EfficientNet-B0 (timm), one logit = P(bona fide). Train on the train splits of three
+datasets, batches balanced over (dataset, label); 2,000 steps × 128, AdamW 3e-4, cosine, bf16, ~2 min per
+run on the H200. Checkpoint **and threshold** (source EER point) chosen on the source datasets' dev splits;
+the held-out dataset is used only for the final test. Video score = mean of 10 frame scores. 3 seeds.
+
+**Results** (held-out dataset, all its videos, mean ± std over 3 seeds, %):
+
+| Protocol | HTER | APCER | BPCER | worst attack APCER | AUC | BPCER@APCER10 | oracle EER | source-val HTER |
+|---|---|---|---|---|---|---|---|---|
+| OCI→M | 15.1 ± 1.3 | 4.4 ± 2.0 | 25.7 ± 4.2 | 10.0 ± 3.1 | 95.9 ± 1.1 | 11.9 ± 3.7 | 10.9 ± 1.4 | 0.4 |
+| OMI→C | 25.1 ± 2.2 | 26.7 ± 11.2 | 23.5 ± 8.7 | 39.3 ± 16.4 | 83.9 ± 2.0 | 40.7 ± 4.5 | 23.1 ± 2.7 | 0.6 |
+| OCM→I | 29.8 ± 5.3 | 1.5 ± 0.6 | 58.2 ± 11.2 | 2.5 ± 1.0 | 88.4 ± 1.9 | 31.5 ± 2.5 | 20.7 ± 1.6 | 0.9 |
+| ICM→O | 28.1 ± 0.8 | 47.7 ± 1.9 | 8.6 ± 3.4 | 65.8 ± 1.2 | 83.3 ± 2.2 | 48.6 ± 5.4 | 24.8 ± 2.1 | 0.4 |
+
+**Published reference points** (HTER / AUC %, as reported in the papers' OCIM tables):
+MADDG (CVPR 2019) M 17.7/88.1, C 24.5/84.5, I 22.2/85.0, O 28.0/80.0;
+SSDG-M (CVPR 2020) M 16.7/90.5, C 23.1/85.5, I 18.2/94.6, O 25.2/81.8.
+Comparison is approximate: frame sampling, face crops and threshold rules differ between papers.
+
+**Findings**
+1. **The cross-dataset drop is the result.** Source validation HTER is 0.4–0.9%; on an unseen dataset it is
+   15–30%. A PAD number measured on the training distribution says almost nothing about deployment.
+2. **Ranking transfers better than the threshold.** On AUC (threshold-free) this plain baseline matches or
+   beats MADDG/SSDG-M on M, O and C. The error comes mostly from the operating point:
+   - OCM→I: 58% of real Replay-Attack faces rejected (APCER only 1.5%). Its 320×240 webcam bona fide
+     look "attack-like" to a model trained on sharper cameras.
+   - ICM→O: 48% of OULU attacks accepted (BPCER 8.6%). OULU's high-quality phone prints/replays look
+     "live" to a model trained on older, low-quality attacks.
+   The score scale shifts with camera quality, in opposite directions for different targets.
+3. **Why the threshold is fragile:** source validation is almost perfectly separated, so the EER threshold
+   sits anywhere in a wide gap (0.01–0.48 across seeds). Over-confident scores, not a bug.
+4. **Worst attack species:** OULU print_2 65.8% APCER, CASIA cut photo 38%. ISO 30107-3 asks for the worst
+   species, and the averages hide it.
+5. **Seed variance is large** (OMI→C APCER ± 11%): single-seed PAD results should not be trusted.
+
+**Next:** bona-fide-only calibration on the target camera (realistic: genuine selfies are cheap to collect,
+attacks are not), score calibration (temperature / label smoothing), more diverse training data
+(CelebA-Spoof), and tests on unseen attack types (SiW-Mv2).
+
+---
+
 ## 003 · PAD data preparation: OCIM face crops
 
 **Date:** 2026-12-18 · **Script:** `scripts/extract_pad_frames.py` (crops stay on the server)
