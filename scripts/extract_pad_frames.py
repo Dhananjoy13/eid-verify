@@ -77,8 +77,10 @@ def load_videos(pad_root: Path, dataset: str) -> list[dict]:
             split = {"Train": "train", "Dev": "dev", "Test": "test"}[parent.split("_")[2]]
             subject = route["attributes"]["subject"]
         elif dataset == "casia-fasd":
+            # Subject numbers restart in each release (train 1-20, test 1-30 are
+            # different people), so the split is part of the subject id.
             m = re.fullmatch(r"(train|test)_release_(\d+)", parent)
-            split, subject = m.group(1), m.group(2)
+            split, subject = m.group(1), f"{m.group(1)}_{m.group(2)}"
         elif dataset == "idiap":
             split = {"train": "train", "devel": "dev", "test": "test"}[route["attributes"]["split"]]
             subject = _client(rel)
