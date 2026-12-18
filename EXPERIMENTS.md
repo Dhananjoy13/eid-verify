@@ -4,6 +4,36 @@ Every run, failures included. Newest first. Numbers come from the files in `resu
 
 ---
 
+## 002 · Face match failure review: the 61 LFW genuine pairs rejected at 0.438
+
+**Date:** 2026-12-18 · **Output:** `results/face_match/lfw_failures.csv` (pair index, score, cause)
+**Method:** visual review of every genuine pair scoring below the deployed threshold, one main cause
+each. Contact sheets stay on the server (LFW has no formal licence; no face images in the repo).
+
+| Cause | Pairs | Share | Avoidable at capture? |
+|---|---|---|---|
+| Sunglasses or tinted glasses | 17 | 28% | Yes: quality check, ask to remove |
+| Pose or extreme expression | 12 | 20% | Yes: frontal, neutral selfie guidance |
+| Hat, cap or headwear | 8 | 13% | Yes |
+| Blur or low resolution | 7 | 11% | Yes: sharpness check |
+| Age gap between photos | 6 | 10% | **No**: ID photos can be 10 years old |
+| Hand or object over face | 5 | 8% | Yes |
+| Possible LFW label error | 4 | 7% | n/a: scores 0.004–0.028, look like different people |
+| Bad crop (second face in crop) | 2 | 3% | n/a: LFW pre-alignment artefact |
+
+**Findings**
+- About **80% of rejections are capture conditions** (glasses, pose, headwear, blur, occlusion) that a
+  real onboarding app controls. The ID side is a frontal, neutral passport-style photo, so in deployment
+  these mostly reduce to the *selfie* side.
+- → Add a **selfie quality check** that returns `retry` (with the cause) before face match, instead of a
+  `FACE_MISMATCH` reject. Turns ~4 in 5 false rejections into a fixable retry.
+- **Age gap is the failure that matters for ID checks**, and LFW barely tests it (6 pairs). Needs an
+  age-gap evaluation before claiming anything about real ID photos.
+- 4 pairs (scores ≤ 0.03, impostor level) look like different people; LFW is known to contain label
+  errors. Not removed from the metrics, to keep the standard protocol comparable.
+
+---
+
 ## 001 · Face match baseline: InsightFace buffalo_l on LFW + DigiFace-1M
 
 **Date:** 2026-12-17

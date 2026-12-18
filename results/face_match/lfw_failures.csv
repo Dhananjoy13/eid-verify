@@ -1,0 +1,62 @@
+pair_index,score,cause
+1861,0.004,possible LFW label error (look like different people)
+2551,0.015,possible LFW label error (look like different people)
+2550,0.02,possible LFW label error (look like different people)
+2498,0.028,possible LFW label error (look like different people)
+3872,0.09,hand or object over face
+185,0.126,pose or extreme expression
+3651,0.147,hand or object over face
+69,0.164,bad crop (second face inside the crop)
+112,0.18,"hat, cap or headwear"
+68,0.192,bad crop (second face inside the crop)
+201,0.25,blur or low resolution
+1919,0.269,pose or extreme expression
+844,0.273,pose or extreme expression
+3891,0.277,sunglasses or tinted glasses
+2609,0.295,pose or extreme expression
+2698,0.303,pose or extreme expression
+3647,0.303,blur or low resolution
+2009,0.314,sunglasses or tinted glasses
+3639,0.337,"hat, cap or headwear"
+1229,0.342,age gap (years between photos)
+831,0.359,sunglasses or tinted glasses
+841,0.359,pose or extreme expression
+1269,0.365,sunglasses or tinted glasses
+3892,0.371,sunglasses or tinted glasses
+2661,0.374,age gap (years between photos)
+1270,0.375,sunglasses or tinted glasses
+1267,0.385,sunglasses or tinted glasses
+3160,0.385,"hat, cap or headwear"
+1931,0.388,"hat, cap or headwear"
+625,0.389,"hat, cap or headwear"
+3641,0.391,"hat, cap or headwear"
+1851,0.395,sunglasses or tinted glasses
+2659,0.395,age gap (years between photos)
+1271,0.397,sunglasses or tinted glasses
+3269,0.398,sunglasses or tinted glasses
+4208,0.4,sunglasses or tinted glasses
+3640,0.4,"hat, cap or headwear"
+4455,0.402,pose or extreme expression
+3600,0.402,"hat, cap or headwear"
+297,0.405,blur or low resolution
+655,0.41,age gap (years between photos)
+1978,0.411,sunglasses or tinted glasses
+1922,0.414,hand or object over face
+4869,0.416,blur or low resolution
+2437,0.417,sunglasses or tinted glasses
+1344,0.418,sunglasses or tinted glasses
+5522,0.421,pose or extreme expression
+5644,0.422,sunglasses or tinted glasses
+3155,0.422,blur or low resolution
+5555,0.423,blur or low resolution
+4962,0.423,hand or object over face
+1461,0.424,pose or extreme expression
+5575,0.425,pose or extreme expression
+5643,0.425,blur or low resolution
+1230,0.427,age gap (years between photos)
+1843,0.429,hand or object over face
+1268,0.43,sunglasses or tinted glasses
+1979,0.431,sunglasses or tinted glasses
+5680,0.431,age gap (years between photos)
+1980,0.432,pose or extreme expression
+3765,0.436,pose or extreme expression
