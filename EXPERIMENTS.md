@@ -4,6 +4,27 @@ Every run, failures included. Newest first. Numbers come from the files in `resu
 
 ---
 
+## 003 · PAD data preparation: OCIM face crops
+
+**Date:** 2026-12-18 · **Script:** `scripts/extract_pad_frames.py` (crops stay on the server)
+
+| Dataset | Videos | Crops | Frames with a face | Videos with no face |
+|---|---|---|---|---|
+| OULU-NPU | 4,950 | 49,499 | 100.0% | 0 |
+| CASIA-FASD | 600 | 5,948 | 99.1% | 4 |
+| Replay-Attack | 1,200 | 11,998 | 100.0% | 0 |
+| MSU-MFSD | 280 | 2,800 | 100.0% | 0 |
+
+- 10 frames per video, SCRFD detector at 640×640, crop = 2× face box → 320×320. ~10 min on 16 CPU workers.
+- Split and subject counts match the official protocols (e.g. OULU 20/15/20 subjects, Replay-Attack 360/360/480 videos).
+- **Misses:** 6 CASIA high-resolution (HR) videos lose some or all frames, 5 of them attacks; 4 have no face
+  at all and drop out. Too few to change results; noted because a detector miss on an attack is
+  effectively a "reject" in the API (`retry`), not a PAD decision.
+- Not used: the crops already on the share (`processed/faces`), made by a different detector and
+  margin. Training and deployment must use the same crop.
+
+---
+
 ## 002 · Face match failure review: the 61 LFW genuine pairs rejected at 0.438
 
 **Date:** 2026-12-18 · **Output:** `results/face_match/lfw_failures.csv` (pair index, score, cause)
